@@ -17,6 +17,6 @@
     "main.js"
   ],
   "scripts": {
-    "serve": "npx lif-kernel serve.js -p 1810"
+    "serve": "npx lif-kernel serve.js -p 1811"
   }
 }
