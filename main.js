@@ -1,15 +1,4 @@
-import {str, TUf} from 'lif-kernel/util.js';
-
-async function fetch_text(url){
-  let req = await fetch(url);
-  if (req.status!=200){
-    console.error('failed fetch: '+url);
-    return;
-  }
-  let text = await req.text();
-  return text;
-}
-let T_fetch_text = TUf(fetch_text);
+import {str} from 'lif-kernel/util.js';
 
 function run_html_text(html){
   document.open();
@@ -17,16 +6,26 @@ function run_html_text(html){
   document.close();
 }
 
-async function run_html(url){
-  console.log('run_html start '+url);
-  let html = await T_fetch_text(url);
-  run_html_text(html);
-  console.log('run_html complete');
-}
-
-function ask_id(){
-  document.body.innerHTML =
-    'no inscription in URL: /<inscription_id> or /preview/<inscription_id>';
+// Shows an inscription by its type: html as the page itself, an image as
+// an image, anything else as its text.
+async function run(url){
+  let res = await fetch(url);
+  if (res.status!=200){
+    document.body.textContent = 'inscription not found';
+    return;
+  }
+  let type = res.headers.get('content-type')||'';
+  if (type.startsWith('image/')){
+    let img = document.body.appendChild(document.createElement('img'));
+    img.style = 'height: 100vh; max-width: 100%; object-fit: contain; '
+      +'image-rendering: pixelated';
+    img.src = url;
+    return;
+  }
+  let text = await res.text();
+  if (type.startsWith('text/html'))
+    return run_html_text(text);
+  document.body.appendChild(document.createElement('pre')).textContent = text;
 }
 
 async function start(){
@@ -39,9 +38,10 @@ async function start(){
     id = v.rest;
   else if (v=p.match(/^\/[0-9a-f]{64}i\d+$/))
     id = p.slice(1);
+  // no inscription in the URL: the search page
   if (!id)
-    return ask_id();
-  await run_html('/content/'+id);
+    return await import('./search.jsx');
+  await run('/content/'+id);
 }
 
 start();

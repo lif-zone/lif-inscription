@@ -1,0 +1,172 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #fff;
+  color: #111;
+  font-family: Inter, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+a {
+  color: #0a58ca;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 90px 20px 60px;
+}
+
+.lif-logo {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.github-link {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.lif-logo img, .github-link img {
+  height: 40px;
+  width: auto;
+}
+
+h1 {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.lead {
+  font-size: 26px;
+  color: #444;
+  margin: 6px 0 32px;
+}
+
+/* Search bar: id, button */
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-name, .search-btn {
+  height: 76px;
+  font: inherit;
+  font-size: 30px;
+  border: 2px solid #111;
+  border-radius: 10px;
+}
+
+.search-name {
+  flex: 1 1 300px;
+  min-width: 0;
+  padding: 0 22px;
+}
+
+.search-name:focus {
+  outline: 3px solid #9ad7d3;
+}
+
+.search-btn {
+  padding: 0 38px;
+  background: #111;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background: #333;
+}
+
+/* Result */
+.result {
+  margin-top: 44px;
+}
+
+.result h2 {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+
+.result p {
+  margin-bottom: 16px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 16px 32px;
+  background: #00838c;
+  color: #fff;
+  font-size: 24px;
+  font-weight: 700;
+  border-radius: 10px;
+}
+
+.btn:hover {
+  background: #006b73;
+  text-decoration: none;
+}
+
+.mono {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 17px;
+}
+
+/* inscriptions to try */
+.examples {
+  margin-top: 16px;
+}
+
+/* the inscription itself */
+.view {
+  display: block;
+  width: 100%;
+  height: 70vh;
+  border: 2px solid #111;
+  border-radius: 10px;
+}
+
+.dim {
+  color: #666;
+}
+
+.error {
+  color: #b3261e;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 44px;
+  }
+  .lead {
+    font-size: 20px;
+  }
+  .search-name, .search-btn {
+    height: 60px;
+    font-size: 22px;
+  }
+  .search-btn {
+    flex: 1 1 100%;
+  }
+  .result h2 {
+    font-size: 28px;
+  }
+}

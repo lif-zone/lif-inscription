@@ -14,7 +14,9 @@
     }
   },
   "files": [
-    "main.js"
+    "main.js",
+    "search.jsx",
+    "style.css"
   ],
   "scripts": {
     "serve": "npx lif-serve"
