@@ -2,6 +2,7 @@
 import React, {useState, useEffect} from 'react';
 import ReactDOM from 'react-dom/client';
 import {html_elm_frag_append} from 'lif-kernel/util';
+import style from './style.css' with {type: 'css'};
 
 // Inscription
 const ordinals = 'https://ordinals.com';
@@ -177,9 +178,9 @@ const App = ()=>{
 };
 
 function main(){
+  document.adoptedStyleSheets.push(style);
   html_elm_frag_append(document.head, `
     <meta name=viewport content='width=device-width, initial-scale=1' />
-    <link rel=stylesheet href="${import.meta.resolve('./style.css')}" />
   `);
   document.title = 'Inscription - Bitcoin ordinals';
   let _root = document.body.appendChild(document.createElement('div'));
